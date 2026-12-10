@@ -27,7 +27,6 @@ option go_package = "github.com/realiotech/realio-network/x/claim/types";
 // governance controls is the list of hacked amounts the payout reads:
 // UpdateHackedAmounts, gated on the x/gov module account.
 service Msg {
-  option (cosmos.msg.v1.service) = true;
   rpc LinkAddress(MsgLinkAddress) returns (MsgLinkAddressResponse);
   rpc LinkAddresses(MsgLinkAddresses) returns (MsgLinkAddressesResponse);
   rpc ClaimDelegations(MsgClaimDelegations) returns (MsgClaimDelegationsResponse);
