@@ -1,8 +1,10 @@
 import {
   createMsgLinkAddress as protoMsgLinkAddress,
+  createMsgLinkAddresses as protoMsgLinkAddresses,
   createMsgClaimDelegations as protoMsgClaimDelegations,
   createMsgMigrateBankBalance as protoMsgMigrateBankBalance,
   createTransaction,
+  LinkAddressPair,
 } from '@realiotech/proto'
 
 import { Chain, Fee, Sender } from './common'
@@ -26,6 +28,39 @@ export function createTxMsgLinkAddress(
     sender.accountAddress,
     params.oldAddress,
     params.newAddress,
+  )
+  const tx = createTransaction(
+    protoMessage,
+    memo,
+    fee.amount,
+    fee.denom,
+    parseInt(fee.gas, 10),
+    sender.pubkey,
+    sender.sequence,
+    sender.accountNumber,
+    chain.cosmosChainId,
+  )
+
+  return {
+    signDirect: tx.signDirect,
+    legacyAmino: tx.legacyAmino,
+  }
+}
+
+export interface MsgLinkAddressesParams {
+  links: LinkAddressPair[]
+}
+
+export function createTxMsgLinkAddresses(
+  chain: Chain,
+  sender: Sender,
+  fee: Fee,
+  memo: string,
+  params: MsgLinkAddressesParams,
+) {
+  const protoMessage = protoMsgLinkAddresses(
+    sender.accountAddress,
+    params.links,
   )
   const tx = createTransaction(
     protoMessage,
