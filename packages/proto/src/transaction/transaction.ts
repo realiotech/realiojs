@@ -124,7 +124,7 @@ export function createTransactionWithMultipleMessages(
   sequence: number,
   accountNumber: number,
   chainId: string,
-  algo: string = ETH_SECP256K1
+  algo: string = ETH_SECP256K1,
 ) {
   const body = createBodyWithMultipleMessages(messages, memo)
   const feeMessage = createFee(fee, denom, gasLimit)
@@ -135,7 +135,7 @@ export function createTransactionWithMultipleMessages(
     new Uint8Array(pubKeyDecoded),
     sequence,
     LEGACY_AMINO,
-    algo
+    algo,
   )
 
   const authInfoAmino = createAuthInfo(signInfoAmino, feeMessage)
@@ -156,7 +156,7 @@ export function createTransactionWithMultipleMessages(
     new Uint8Array(pubKeyDecoded),
     sequence,
     SIGN_DIRECT,
-    algo
+    algo,
   )
 
   const authInfoDirect = createAuthInfo(signInfoDirect, feeMessage)
@@ -208,6 +208,6 @@ export function createTransaction(
     sequence,
     accountNumber,
     chainId,
-    algo
+    algo,
   )
 }

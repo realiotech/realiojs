@@ -36,7 +36,7 @@ export function createMsgDelegateEVM(
     delegator_address: delegatorAddress,
     validator_address: validatorAddress,
     contract_address: contractAddress,
-    amount: amount,
+    amount,
   })
 
   return {
@@ -77,12 +77,11 @@ export function createMsgBeginRedelegateEVM(
   amount: string,
   contractAddress: string,
 ) {
-
   const message = new multistaking.multistaking.v1.MsgBeginRedelegateEVM({
     delegator_address: delegatorAddress,
     validator_src_address: validatorSrcAddress,
     validator_dst_address: validatorDstAddress,
-    amount: amount,
+    amount,
     contract_address: contractAddress,
   })
 
@@ -121,11 +120,10 @@ export function createMsgUndelegateEVM(
   amount: string,
   contractAddress: string,
 ) {
-
   const message = new multistaking.multistaking.v1.MsgUndelegateEVM({
     delegator_address: delegatorAddress,
     validator_address: validatorAddress,
-    amount: amount,
+    amount,
     contract_address: contractAddress,
   })
 
@@ -180,13 +178,14 @@ export function createMsgCancelUnbondingEVMDelegation(
   amount: string,
   creationHeight: number,
 ) {
-  const message = new multistaking.multistaking.v1.MsgCancelUnbondingEVMDelegation({
-    delegator_address: delegatorAddress,
-    validator_address: validatorAddress,
-    contract_address: contractAddress,
-    amount: amount,
-    creation_height: creationHeight,
-  })
+  const message =
+    new multistaking.multistaking.v1.MsgCancelUnbondingEVMDelegation({
+      delegator_address: delegatorAddress,
+      validator_address: validatorAddress,
+      contract_address: contractAddress,
+      amount,
+      creation_height: creationHeight,
+    })
 
   return {
     message,
