@@ -56,10 +56,14 @@
   "overrides": {
     "lerna": {
       "tar": "7.5.24"
+    },
+    "nx": {
+      "brace-expansion": "5.0.13"
     }
   },
   "resolutions": {
     "**/@ethersproject/signing-key/elliptic": "6.6.1",
-    "**/lerna/tar": "7.5.24"
+    "**/lerna/tar": "7.5.24",
+    "**/nx/brace-expansion": "5.0.13"
   }
 }
