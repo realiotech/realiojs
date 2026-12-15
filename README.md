@@ -155,6 +155,10 @@ if (sign !== undefined) {
 }
 ```
 
+## Development
+
+Building and publishing this repo needs Node `^20.19`, `^22.12` or `>=24` (required by lerna 9). Installs on any other version are refused, through `engines` in `package.json` and `engine-strict` in `.npmrc`. This applies to the repo only, not to projects that install the published packages.
+
 ## TODO
 
 - Add docs and examples to all the packages.
